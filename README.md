@@ -150,6 +150,16 @@ python -m unittest -v
 `.github/workflows/scan.yml` runs the tests and a scan every Monday (and on demand from the Actions tab), then saves
 the CSV as a downloadable artifact. GitHub Actions is free for public repositories and needs no server.
 
+## Sample output
+
+I ran the tool on `sample_requirements.txt` and saved the results in the `docs` folder:
+
+- [`docs/SAMPLE-REPORT.md`](docs/SAMPLE-REPORT.md): a readable summary of the run, with severity counts, a breakdown by package, the Critical findings and what I would do next
+- [`docs/sample-output/vulnerability_report.csv`](docs/sample-output/vulnerability_report.csv): the full CSV the tool produced
+- [`docs/ADVISORY-CVE-2023-32681.md`](docs/ADVISORY-CVE-2023-32681.md): a sample customer-facing security advisory I wrote for one of the CVEs the tool found in `requests`
+
+Reading that output showed me that the same vulnerability can appear twice (once as a GitHub record with a severity and once as a PyPA record without one), so the raw row count overstates the work. Merging those records is my first planned improvement.
+
 ## Design decisions and limits
 
 - **Severity comes from the advisory's label.** If a record has no label it is marked `UNKNOWN` for a person to triage.
@@ -162,6 +172,8 @@ the CSV as a downloadable artifact. GitHub Actions is free for public repositori
 
 ## Ideas for next steps
 
+- **Merge duplicate records** that share a CVE, so each vulnerability is counted once.
+- **Automatically report on High and Critical findings.** After the main report is generated, the tool would pick out the High and Critical items and write a focused remediation report for each owner team. Each entry would list what is affected, the version to upgrade to, the due date, and suggested steps (upgrade, test, re-scan), so the most urgent work arrives ready to act on.
 - **Remember history** (a small SQLite database) so findings can be marked fixed or accepted, and so I can measure
   time-to-fix and flag overdue items.
 - **Compute CVSS scores** from the vector string for records without a label.
