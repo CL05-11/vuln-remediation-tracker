@@ -1,0 +1,7 @@
+{
+  "django": "Web Platform Team",
+  "flask": "Web Platform Team",
+  "requests": "Integrations Team",
+  "urllib3": "Integrations Team",
+  "default": "Security Engineering"
+}
